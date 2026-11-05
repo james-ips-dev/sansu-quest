@@ -1,0 +1,9 @@
+# Sensitive environment files and keys
+.en.local
+apikeys.txt
+*.env
+*.env.local
+.env*
+node_modules/
+dist/
+.DS_Store
