@@ -182,7 +182,10 @@ export default function DictionaryModal({ isOpen, onClose, initialModuleId = nul
                   )}
                 </div>
 
-                <WorkedExamplePlayer dictionary={activeModule.dictionary} />
+                <WorkedExamplePlayer
+                  dictionary={activeModule.dictionary}
+                  moduleDef={activeModule}
+                />
               </div>
             ) : (
               <div className="text-center py-12 text-slate-400 font-bold">

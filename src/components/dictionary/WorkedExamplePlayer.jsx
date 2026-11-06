@@ -1,13 +1,18 @@
 // /src/components/dictionary/WorkedExamplePlayer.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Play, ChevronRight, RotateCcw, AlertOctagon, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
+import ConceptVisualDiagram from "./ConceptVisualDiagram";
 
-export default function WorkedExamplePlayer({ dictionary }) {
+export default function WorkedExamplePlayer({ dictionary, moduleDef = null }) {
   const { t } = useLanguage();
   const steps = dictionary?.steps || [];
   const workedExample = dictionary?.workedExample || null;
   const [activeStepIdx, setActiveStepIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveStepIdx(0);
+  }, [moduleDef?.id, dictionary]);
 
   if (!dictionary) return null;
 
@@ -24,6 +29,9 @@ export default function WorkedExamplePlayer({ dictionary }) {
           </div>
         </div>
       )}
+
+      {/* Visual Concept Representation (Zukai / 図解) */}
+      <ConceptVisualDiagram moduleDef={moduleDef} dictionary={dictionary} />
 
       {/* Interactive Step-by-Step Walkthrough */}
       {steps.length > 0 && (
